@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block title %} Add New Student {% endblock %}
+{% block content %}
+
+<style>
+    /* Centering the form on the page */
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* Full height */
+    }
+
+    /* Form Container */
+    .form-container {
+        width: 100%;
+        max-width: 400px;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    /* Form Heading */
+    .form-container h3 {
+        margin-bottom: 20px;
+        color: #007f55;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    /* Form Fields */
+    .form-container input,
+    .form-container textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    /* Submit Button */
+    .form-container input[type="submit"] {
+        background: #007f55;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        padding: 12px;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .form-container input[type="submit"]:hover {
+        background: #005f40;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 500px) {
+        .form-container {
+            max-width: 90%;
+            padding: 20px;
+        }
+    }
+</style>
+
+<!-- Centered Form -->
+<div class="form-wrapper">
+    <div class="form-container">
+        <h3>Add New Student</h3>
+        <form action="{{ url_for('addrec') }}" method="POST">
+            <input type="text" name="nm" placeholder="Full Name" required />
+
+            <input type="text" name="loginid" placeholder="Login ID" required />
+
+            <input type="email" name="email" placeholder="Email Address" required />
+
+            <input type="password" name="password" placeholder="Password" required />
+
+            <textarea name="add" placeholder="Address" rows="3"></textarea>
+
+            <input type="text" name="city" placeholder="City" required />
+
+            <input type="text" name="zip" placeholder="Pin Code" required />
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>
+
+{% endblock %}

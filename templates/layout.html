@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='site.css')}}" />
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        
+        /* Apply background styles */
+        body {
+            background: url("{{ url_for('static', filename='background.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(34, 34, 34, 0.8); /* Semi-transparent background */
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00cc99;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar-menu li {
+            margin-left: 20px;
+        }
+
+        .navbar-menu li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .navbar-menu li a:hover {
+            color: #00cc99;
+        }
+
+        /* Page Content */
+        .body-content {
+            padding: 80px 15%;
+            text-align: center;
+            margin-top: 60px;
+            background: rgba(0, 0, 0, 0.6); /* Semi-transparent background for readability */
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(34, 34, 34, 0.8);
+            color: white;
+            margin-top: 40px;
+        }
+
+        .dani {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            background: rgba(17, 17, 17, 0.8);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="navbar-brand">EV Cost Prediction</a>
+        <ul class="navbar-menu">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('enternew') }}">Register</a></li>
+            <li><a href="{{ url_for('list') }}">Users</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="body-content">
+        {% block content %}
+        {% endblock %}
+        <hr/>
+        <footer>
+            <p><img src="{{ url_for('static', filename='dp1.jpg')}}" width="100%"></p>
+        </footer>
+    </div>
+   
+    <div class="dani">
+        <p>&copy; 2024 Your Website. All rights reserved. In DataPoint</p>
+    </div>
+
+</body>
+</html> 
